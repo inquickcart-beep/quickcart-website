@@ -149,5 +149,26 @@ if(s)s.onscroll=()=>{cur=Math.round(s.scrollLeft/s.clientWidth);document.getElem
 }
 addEventListener("hashchange",show);show();
 </script>
+<style>
+nav a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:nowrap;padding:8px 2px}
+.gas{display:block;width:100%;height:85vh;border:0;border-radius:18px;margin-top:14px}
+</style>
+<script>
+/* ഓർഡർ ഫോമും ട്രാക്കിങ്ങും സൈറ്റിനുള്ളിൽ തുറക്കാൻ */
+let orderUrl=ORDER;
+const frame=(url,title)=>`<iframe class="gas" src="${url}" title="${title}"></iframe>`;
+PAGES.track=()=>frame(ORDER+"?page=track","Track order");
+PAGES.order=()=>frame(orderUrl,"Order form");
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a");
+  const href=a&&a.getAttribute("href");
+  if(href&&href.startsWith(ORDER)){
+    e.preventDefault();
+    orderUrl=href;
+    location.hash="order";
+  }
+});
+show();
+</script>
 </body>
 </html>
