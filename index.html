@@ -151,12 +151,14 @@ addEventListener("hashchange",show);show();
 </script>
 <style>
 nav a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:nowrap;padding:8px 2px}
-.gas{display:block;width:100%;height:85vh;border:0;border-radius:18px;margin-top:14px}
+.gasbox{position:fixed;inset:0;z-index:20;background:#FFF0DF;overflow:hidden}
+.gasbox a{display:block;height:46px;line-height:46px;padding:0 16px;background:var(--dark);color:#fff;font-weight:600}
+.gas{display:block;width:calc(100% + 18px);height:calc(100% - 46px);border:0}
 </style>
 <script>
 /* ഓർഡർ ഫോമും ട്രാക്കിങ്ങും സൈറ്റിനുള്ളിൽ തുറക്കാൻ */
 let orderUrl=ORDER;
-const frame=(url,title)=>`<iframe class="gas" src="${url}" title="${title}"></iframe>`;
+const frame=(url,title)=>`<div class="gasbox"><a href="#home">‹ Back to shop</a><iframe class="gas" src="${url}" title="${title}"></iframe></div>`;
 PAGES.track=()=>frame(ORDER+"?page=track","Track order");
 PAGES.order=()=>frame(orderUrl,"Order form");
 document.addEventListener("click",e=>{
