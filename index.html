@@ -160,7 +160,8 @@ nav a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-spac
 let orderUrl=ORDER;
 const frame=(url,title)=>`<div class="gasbox"><a href="#home">‹ Back to shop</a><iframe class="gas" src="${url}" title="${title}"></iframe></div>`;
 PAGES.track=()=>frame(ORDER+"?page=track","Track order");
-PAGES.order=()=>frame(orderUrl,"Order form");
+const chosen=()=>PRODUCTS.find(p=>p.id===new URL(orderUrl).searchParams.get("product"));
+PAGES.order=()=>{const p=chosen();return frame(p?`${orderUrl}&name=${encodeURIComponent(p.name)}&price=${p.price}`:orderUrl,"Order form")};
 document.addEventListener("click",e=>{
   const a=e.target.closest("a");
   const href=a&&a.getAttribute("href");
@@ -171,6 +172,32 @@ document.addEventListener("click",e=>{
   }
 });
 show();
+</script>
+<script>
+/* Meta Pixel */
+const PIXEL_ID="1148936594424946";
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq.disablePushState=true;
+fbq("init",PIXEL_ID);
+const info=p=>({content_name:p.name,content_ids:[p.id],content_type:"product",value:p.price,currency:"INR"});
+function trackView(){
+  fbq("track","PageView");
+  const p=PRODUCTS.find(x=>"#p/"+x.id===location.hash);
+  if(p)fbq("track","ViewContent",info(p));
+}
+const basePolicy=PAGES.policy;
+PAGES.policy=()=>basePolicy()+card("Cookies and advertising","<p>This website uses Meta Pixel, which uses cookies and similar technology to measure visits, orders and advertising performance.</p>");
+if(location.hash==="#policy")show();
+const sent=new Set();
+addEventListener("message",e=>{
+  const d=e.data;
+  if(!/\.googleusercontent\.com$/.test(e.origin)||!d||d.type!=="qc-order"||sent.has(d.orderId))return;
+  sent.add(d.orderId);
+  const p=chosen();
+  fbq("track","Purchase",p?info(p):{value:0,currency:"INR"},{eventID:d.orderId});
+});
+addEventListener("hashchange",trackView);
+trackView();
 </script>
 </body>
 </html>
