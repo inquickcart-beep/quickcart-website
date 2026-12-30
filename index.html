@@ -71,12 +71,14 @@ h2:after{content:"";display:block;width:44px;height:3px;border-radius:3px;backgr
 /* carousel 3:4 */
 .slides .pic{aspect-ratio:3/4;height:auto;object-fit:cover;align-self:flex-start}
 .thumbs img{width:48px;height:64px}
+/* logo size */
+.logo img{width:180px;height:auto;aspect-ratio:auto;object-fit:contain;margin:12px auto 8px}
 </style>
 </head>
 <body>
 <div class="strip">Cash on Delivery available on serviceable pincodes</div>
 <header><div class="wrap">
-  <a class="logo" href="#home"><img id="logo" data-n="7" alt="QuickCart"></a>
+  <a class="logo" href="#home"><img id="logo" alt="QuickCart"></a>
   <nav id="nav"></nav>
 </div></header>
 <main class="wrap" id="app"></main>
@@ -95,7 +97,9 @@ brush:"M4 10h16v4H4zM6 14v5M10 14v5M14 14v5M18 14v5M12 10l4-7",tool:"M14 6a4 4 0
 const NAMES=n=>[`image${n}.jpg`,`image ${n}.jpg`,`Image${n}.jpg`,`Image ${n}.jpg`];
 const src=n=>`src="${NAMES(n)[0]}" data-n="${n}"`;
 document.addEventListener("error",e=>{const el=e.target,n=el.dataset&&el.dataset.n;if(!n)return;const k=(+el.dataset.k||0)+1;if(k<4){el.dataset.k=k;el.src=NAMES(n)[k]}},true);
-document.getElementById("logo").src=NAMES(7)[0];
+const logo=document.getElementById("logo");
+logo.onerror=()=>{logo.onerror=null;logo.src="image 7.png"};
+logo.src="image7.png";
 const icon=n=>`<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 
 /* പുതിയ പ്രോഡക്ട്: ഒരു { } ബ്ലോക്ക് കോപ്പി ചെയ്ത് താഴെ ചേർക്കുക. id വേറെ ആയിരിക്കണം. */
