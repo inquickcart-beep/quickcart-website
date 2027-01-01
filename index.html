@@ -73,6 +73,7 @@ h2:after{content:"";display:block;width:44px;height:3px;border-radius:3px;backgr
 .thumbs img{width:48px;height:64px}
 /* logo size */
 .logo img{width:180px;height:auto;aspect-ratio:auto;object-fit:contain;margin:12px auto 8px}
+.grid .pic{aspect-ratio:3/4;object-fit:cover}
 </style>
 </head>
 <body>
@@ -113,7 +114,16 @@ features:[
 ["brush","3-in-1 Design","Hard-bristle brush scrubs away tough stains, while the silicone wiper removes leftover water for a streak-free finish."],
 ["shield","Durable Build","Rust-proof stainless steel and high-quality silicone that won't crack or wear out with daily use."],
 ["tool","Easy 3-Part Assembly","No tools needed. Attach the brush head with wiper, steel pipe and handle in seconds."],
-["home","Multi-Surface Use","Works on tiles, floors, sinks, glass and kitchen surfaces, wet or dry."]]}
+["home","Multi-Surface Use","Works on tiles, floors, sinks, glass and kitchen surfaces, wet or dry."]]},
+{id:"microfiber-duster",name:"Microfiber Feather Duster with Extendable Handle",price:229,old:279,
+about:"Dust ceiling fans, corners and other high places without climbing on a chair. The soft microfiber head picks up dust, and the stainless steel pole adjusts to the length you need.",
+images:[8,9,10,11],
+features:[
+["pole","Extendable Stainless Steel Pole","Adjustable length up to 253 cm (100 in) to reach high places easily."],
+["brush","Soft Microfiber Head","77 cm long and 15 cm wide, made to pick up and hold dust."],
+["rotate","Gets Around Fan Blades","The duster head wraps around blades and curved surfaces."],
+["tool","Easy to Attach","Screw the head onto the threaded end of the pole."],
+["shield","Washable and Reusable","Rinse with water, twist dry and hang in a well-ventilated place."]]}
 ];
 
 const badges=`<div class="badges">${[["shield","Secure Payments"],["truck","Fast Delivery"],["box","Safe Packaging"],["help","24/7 Support"],["cash","Cash on Delivery"]].map(b=>`<div>${icon(b[0])}${b[1]}</div>`).join("")}</div>`;
