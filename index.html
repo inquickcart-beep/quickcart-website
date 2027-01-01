@@ -74,6 +74,10 @@ h2:after{content:"";display:block;width:44px;height:3px;border-radius:3px;backgr
 /* logo size */
 .logo img{width:180px;height:auto;aspect-ratio:auto;object-fit:contain;margin:12px auto 8px}
 .grid .pic{aspect-ratio:3/4;object-fit:cover}
+/* equal home cards */
+.grid h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;height:4.2em;margin:10px 0 0}
+.grid .price{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:8px;row-gap:2px}
+.grid .price span{grid-column:1/-1;justify-self:start}
 </style>
 </head>
 <body>
@@ -123,7 +127,27 @@ features:[
 ["brush","Soft Microfiber Head","77 cm long and 15 cm wide, made to pick up and hold dust."],
 ["rotate","Gets Around Fan Blades","The duster head wraps around blades and curved surfaces."],
 ["tool","Easy to Attach","Screw the head onto the threaded end of the pole."],
-["shield","Washable and Reusable","Rinse with water, twist dry and hang in a well-ventilated place."]]}
+["shield","Washable and Reusable","Rinse with water, twist dry and hang in a well-ventilated place."]]},
+{id:"microfiber-cloth",name:"Microfibre Cleaning Cloths (Pack of 5)",price:199,old:249,
+about:"A set of 5 soft microfibre cloths for everyday cleaning and dusting in the kitchen and around the house.",
+images:[15,12,13,14],
+features:[
+["box","Pack of 5","Five cloths, so you can keep separate ones for different jobs."],
+["brush","Soft Microfibre","For wiping and dusting kitchen counters, tables and other surfaces."],
+["shield","Size","16 × 12 inches (about 40 × 30 cm)."],
+["rotate","Reusable","Wash and use again."],
+["box","Super Absorbent","Soaks up water and spills."],
+["brush","Streak-Free Clean","Wipes surfaces without leaving streaks."],
+["shield","Soft and Gentle","Soft on surfaces while cleaning."]]},
+{id:"magic-sponge",name:"Magic Cleaning Sponge (Pack of 10)",price:199,old:249,
+about:"White cleaning sponges with a dotted grip surface for wiping marks and stains around the kitchen and home. Just wet, squeeze and wipe.",
+images:[16,17,18,19],
+features:[
+["box","Pack of 10","Ten sponges in one pack."],
+["brush","Powerful Cleaning","Helps remove everyday marks and stains."],
+["rotate","Just Add Water","Wet the sponge, squeeze gently and wipe. It can be used more than once."],
+["shield","Size","10 × 6 × 2 cm."],
+["tool","Test First","Try on a small hidden area first, especially on glossy or painted surfaces."]]}
 ];
 
 const badges=`<div class="badges">${[["shield","Secure Payments"],["truck","Fast Delivery"],["box","Safe Packaging"],["help","24/7 Support"],["cash","Cash on Delivery"]].map(b=>`<div>${icon(b[0])}${b[1]}</div>`).join("")}</div>`;
